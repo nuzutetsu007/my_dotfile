@@ -5,3 +5,9 @@
 [user]
 	email = hashira777@qq.com
 	name = hashira
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

@@ -17,6 +17,9 @@ environment {
 input {
     keyboard {
         xkb {
+            // 外接 JIS 键盘：直接让 niri 用日式布局
+            layout "jp"
+            model "jp106"
             // You can set rules, model, layout, variant and options.
             // For more information, see xkeyboard-config(7).           
              options "grp:win_space_toggle,compose:esc:nocaps,caps:escape"
@@ -134,6 +137,11 @@ binds {
     Mod+Return  hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel";}
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    // Hex 语音听写：按住 F8 说话，松开后转写并粘贴
+    F8 {
+        press { spawn "hex" "dictation" "start"; }
+        release { spawn "hex" "dictation" "stop"; }
+    }
     XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
     XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
