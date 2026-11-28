@@ -1,0 +1,3 @@
+# Byte-compiled Python caches are machine-specific noise, never dotfiles.
+**/__pycache__
+**/*.pyc
